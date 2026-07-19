@@ -51,7 +51,7 @@ body {
     width: 100%;
     height: 100%;
 
-    background-image: url("images/image-de-fond.jpg");
+    background-image: url("image-de-fond.jpg");
 
     background-size: contain;
     background-position: center;
