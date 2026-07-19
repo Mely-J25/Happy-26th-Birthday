@@ -1,0 +1,831 @@
+/* Général */
+
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background-color: #fdf3ed;
+  color: #5a3038;
+}
+
+
+/* Conteneur du livre */
+
+.book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* Couverture */
+
+.cover {
+  min-height: 100vh;
+  width: 100%;
+
+  background: linear-gradient(135deg, #e8b7a8, #f8ddd2, #fff3eb);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  position: relative;
+  box-sizing: border-box;
+  padding: 40px;
+
+  overflow: hidden;
+}
+
+
+/* Image de fond */
+
+.cover .background-image {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+    height: 100%;
+
+    background-image: url("images/image-de-fond.jpg");
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0.85;
+
+    z-index: 0;
+}
+
+
+/* Cadre décoratif */
+
+.cover::after {
+
+  content: "❀  ❀  ❀";
+
+  position: absolute;
+
+  bottom: 70px;
+
+  font-size: 2rem;
+
+  color: #9d6267;
+
+  z-index: 2;
+}
+
+
+/* Texte au-dessus */
+
+.cover h1,
+.cover p,
+.cover button,
+.cover .flower {
+
+    position: relative;
+
+    z-index: 3;
+
+}
+
+
+/* Chaque page du livre */
+
+.page {
+  width: 100%;
+  max-width: 800px;
+  min-height: 100vh;
+
+  margin: 0 auto 40px auto;
+  padding: 60px 50px;
+
+  box-sizing: border-box;
+
+  background: #fffaf7;
+
+  border: 3px solid #d4af37;
+
+  border-radius: 18px;
+
+  box-shadow:
+      0 8px 25px rgba(100, 50, 50, 0.15),
+      inset 0 0 20px rgba(212, 175, 55, 0.15);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  position: relative;
+}
+.page::marker {
+    color: #d4af37;
+}
+
+
+/* Titres des pages */
+
+.page h2 {
+  color: #9b5960;
+  font-size: 2rem;
+}
+
+
+/* Texte général */
+
+.page p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+
+/* Illustrations florales */
+
+.flower {
+  width: 130px;
+  margin: 25px auto;
+  display: block;
+  opacity: 0.85;
+}
+
+
+/* Page introduction */
+
+.intro-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+.intro-page h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.8rem;
+    color: #7b3f45;
+    margin-bottom: 30px;
+}
+
+
+.intro-page p {
+    max-width: 600px;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    margin: 15px auto;
+}
+
+
+/* Pages des raisons */
+
+.reason {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+.illustration {
+    width: 180px;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+
+.reason h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.2rem;
+    color: #9b5960;
+    letter-spacing: 2px;
+}
+
+
+.reason h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.5rem;
+    color: #6d3540;
+    margin: 20px 0;
+}
+
+
+.reason p {
+    max-width: 600px;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .cover h1 {
+        font-size: 2rem;
+    }
+
+    .page {
+        padding: 35px 20px;
+    }
+
+    .reason h3 {
+        font-size: 2rem;
+    }
+
+}
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px;
+}
+
+
+.navigation button {
+    background-color: #9d6267;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+/* Page playlist */
+
+.playlist-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+.playlist-page h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.8rem;
+    color: #7b3f45;
+}
+
+
+.playlist-page p {
+    max-width: 550px;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+
+.music-icon {
+    font-size: 4rem;
+    margin: 25px;
+}
+
+
+.spotify-button {
+    background: #1DB954;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+
+.spotify-button:hover {
+    transform: scale(1.05);
+}
+/* Petites étoiles scintillantes sur les pages */
+
+.page::before {
+    content: "✦  ✧  ✦";
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+    color: #d99a9f;
+    letter-spacing: 12px;
+}
+
+
+.page::after {
+    content: "✧  ✦  ✧";
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: #e8b7a8;
+    letter-spacing: 10px;
+}
+
+
+.page {
+    position: relative;
+    overflow: hidden;
+}
+.sparkle {
+    position: absolute;
+    color: #e6b8b7;
+    font-size: 1.5rem;
+    animation: sparkle 2s infinite alternate;
+}
+
+
+@keyframes sparkle {
+    from {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+/* Sparkles animés */
+
+.page {
+    position: relative;
+    overflow: hidden;
+}
+
+
+.page::before {
+    content: "✦   ✧   ✦";
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+    color: #d99a9f;
+    letter-spacing: 15px;
+    animation: sparkleGlow 2s infinite ease-in-out;
+}
+
+
+.page::after {
+    content: "✧   ✦   ✧";
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: #e8b7a8;
+    letter-spacing: 12px;
+    animation: sparkleGlow 2.5s infinite ease-in-out;
+}
+
+
+/* Animation scintillante */
+
+@keyframes sparkleGlow {
+
+    0% {
+        opacity: 0.3;
+        transform: translateX(-50%) scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.2);
+    }
+
+    100% {
+        opacity: 0.3;
+        transform: translateX(-50%) scale(0.8);
+    }
+
+}
+.sparkle {
+    position: absolute;
+    color: #e8b7a8;
+    font-size: 1.5rem;
+    animation: floatSparkle 4s infinite ease-in-out;
+}
+
+
+.sparkle1 {
+    top: 20%;
+    left: 15%;
+}
+
+
+.sparkle2 {
+    top: 60%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+
+.sparkle3 {
+    bottom: 20%;
+    left: 50%;
+    animation-delay: 2s;
+}
+
+
+@keyframes floatSparkle {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.5);
+    }
+
+}
+/* Page transition */
+
+.transition-page {
+    background: linear-gradient(135deg, #fff3eb, #f8ddd2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+.transition-page h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.8rem;
+    color: #7b3f45;
+    margin: 20px;
+}
+
+
+.transition-page h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.4rem;
+    color: #6d3540;
+    line-height: 1.5;
+}
+
+
+.smileys {
+    font-size: 2.5rem;
+    margin: 30px;
+    animation: smileBounce 2s infinite ease-in-out;
+}
+
+
+.transition-page p {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.1rem;
+    max-width: 500px;
+}
+
+
+@keyframes smileBounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+/* Page échecs */
+
+.chess-page {
+    text-align: center;
+}
+
+
+.chess-page h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.8rem;
+    color: #7b3f45;
+}
+
+
+/* Vrai échiquier */
+
+#real-chessboard {
+
+    width: 400px;
+    height: 400px;
+
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+
+    margin: 30px auto;
+
+    border: 5px solid #7b3f45;
+
+}
+
+
+.square {
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 2rem;
+
+    cursor: pointer;
+
+}
+
+
+.light {
+    background-color: #f8ddd2;
+}
+
+
+.dark {
+    background-color: #b77b72;
+}
+
+
+.selected {
+
+    outline: 3px solid #ffd700;
+
+}
+
+
+#love-message {
+
+    font-size: 3rem;
+    letter-spacing: 12px;
+
+    color: #b45f70;
+
+    min-height: 60px;
+
+    margin-top: 20px;
+
+}
+/* Animation des lettres du message */
+
+.love-letter {
+    display: inline-block;
+    animation: letterPop 0.6s ease;
+}
+
+
+@keyframes letterPop {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-20deg);
+    }
+
+    50% {
+        transform: scale(1.4) rotate(10deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+
+}
+
+
+/* Coeur final */
+
+.heart-final {
+
+    font-size: 6rem;
+    margin-top: 25px;
+
+    animation: heartbeat 1.2s infinite;
+
+}
+
+
+@keyframes heartbeat {
+
+    0% {
+        transform: scale(1);
+    }
+
+    20% {
+        transform: scale(1.25);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+.final-message {
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2rem;
+    color: #7b3f45;
+
+    animation: fadeIn 2s ease;
+
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity:0;
+    }
+
+    to {
+        opacity:1;
+    }
+
+}
+/* Echiquier + liste des coups */
+
+.chess-container {
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin: 30px auto;
+
+}
+
+
+.moves-container {
+
+    background: #fffaf7;
+    padding: 20px;
+    border-radius: 15px;
+    min-width: 150px;
+
+    box-shadow: 0 5px 15px rgba(100,50,50,0.15);
+
+}
+
+
+.moves-container h3 {
+
+    font-family: "Cormorant Garamond", serif;
+    color: #7b3f45;
+
+}
+
+
+#moves-list {
+
+    text-align: left;
+    font-family: "Poppins", sans-serif;
+
+}
+
+
+#moves-list li {
+
+    margin: 8px 0;
+
+}
+/* Coordonnées échiquier */
+
+.board-wrapper {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 30px auto;
+
+}
+
+
+.rank-labels {
+
+    height: 400px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+
+    margin-right: 8px;
+
+    font-family: "Poppins", sans-serif;
+    font-weight: bold;
+
+}
+
+
+.file-labels {
+
+    width: 400px;
+
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+
+    text-align: center;
+
+    margin-top: 8px;
+
+    font-family: "Poppins", sans-serif;
+    font-weight: bold;
+
+}
+
+/* ========================= */
+/* Dernière page */
+/* ========================= */
+
+.ending-page{
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.ending-page h2{
+
+    font-family:"Cormorant Garamond", serif;
+
+    font-size:3rem;
+
+    color:#7b3f45;
+
+    margin-bottom:30px;
+
+}
+
+.ending-page p{
+
+    max-width:650px;
+
+    font-family:"Poppins", sans-serif;
+
+    font-size:1.15rem;
+
+    line-height:1.9;
+
+    margin:15px 0;
+
+}
+
+.ending-love{
+
+    font-size:1.4rem;
+
+    color:#b45f70;
+
+    font-weight:bold;
+
+    margin-top:30px;
+
+}
+
+.signature{
+
+    margin-top:50px;
+
+    font-family:"Cormorant Garamond", serif;
+
+    font-size:2rem;
+
+    color:#7b3f45;
+
+}
